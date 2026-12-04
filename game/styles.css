@@ -1,0 +1,301 @@
+:root {
+  --ink: #172033;
+  --paper: #f4efe4;
+  --panel: #fffaf2;
+  --line: #2a241c;
+  --ok: #146c43;
+  --ok-bg: #d9f5e5;
+  --bad: #9d1c2f;
+  --bad-bg: #ffe1e4;
+  --gold: #c9842a;
+  --mute: #5c5348;
+  --tile: #fffdf8;
+  --shadow: 0 1px 0 #2a241c;
+  color-scheme: light;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #1c2430;
+  color: var(--ink);
+}
+
+body {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.board {
+  width: 100vw;
+  height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 242, 0.55), rgba(244, 239, 228, 0.2)),
+    var(--paper);
+  border: 3px solid var(--line);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  gap: 6px;
+  padding: 8px 10px 6px;
+  overflow: hidden;
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: 196px 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.brand {
+  border: 2px solid var(--line);
+  background: #243044;
+  color: #f7f1e6;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mark {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+}
+
+.puzzle-line {
+  margin: 6px 0 0;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: #f0d7a4;
+}
+
+.howto {
+  border: 2px solid var(--line);
+  background: var(--panel);
+  padding: 6px 12px 8px;
+}
+
+.howto h1 {
+  margin: 0 0 1px;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  line-height: 1.05;
+}
+
+.howto ol {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.22;
+  font-weight: 700;
+}
+
+.stage {
+  border: 2px solid var(--line);
+  background: #fff;
+  padding: 8px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.stage-label, .row-label {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+  color: var(--mute);
+}
+
+.letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  padding: 2px 0;
+}
+
+.letter {
+  width: 64px;
+  height: 72px;
+  border: 3px solid var(--line);
+  background: var(--tile);
+  color: var(--ink);
+  font: 800 36px/1 "Segoe UI", Arial, sans-serif;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+}
+
+.letter:focus-visible {
+  outline: 4px solid #1d4e89;
+  outline-offset: 2px;
+}
+
+.letter .face {
+  pointer-events: none;
+}
+
+.letter .mark-flag,
+.letter .keycap {
+  pointer-events: none;
+}
+
+.letter .mark-flag {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.letter.ok {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.letter.bad {
+  background: var(--bad-bg);
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.letter.idle {
+  opacity: 0.72;
+  cursor: default;
+  background: #f3efe6;
+}
+
+.letter .keycap {
+  position: absolute;
+  left: 5px;
+  bottom: 3px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.verdict {
+  margin: 0;
+  min-height: 24px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.verdict.ok { color: var(--ok); }
+.verdict.bad { color: var(--bad); }
+.verdict.win { color: #0d5c3d; }
+
+.chain-row, .tray-row, .controls {
+  border: 2px solid var(--line);
+  background: var(--panel);
+  padding: 4px 8px;
+}
+
+.chain, .tray, .target {
+  margin: 1px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.tray-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 12px;
+}
+
+.tray span, .target span {
+  display: inline-block;
+  min-width: 1.1em;
+  text-align: center;
+  margin-right: 4px;
+  border-bottom: 3px solid var(--line);
+}
+
+.tray span.filled, .target span.filled {
+  background: #ffe8bf;
+  border-bottom-color: var(--gold);
+}
+
+.target span.empty {
+  color: #b3a898;
+}
+
+.target-name {
+  margin-left: 10px;
+  border-bottom: 0;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.keys {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+button {
+  border: 2px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font: 800 14px/1 "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.05em;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+button:hover, button:focus-visible {
+  background: #ffe8bf;
+}
+
+.won .stage {
+  background: #f3fff7;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-height: 520px) {
+  .board { gap: 4px; padding: 4px 6px; }
+  .howto ol { font-size: 13px; line-height: 1.15; }
+  .howto h1, .mark { font-size: 16px; }
+  .letter { width: 46px; height: 52px; font-size: 26px; }
+  .verdict, .chain, .tray, .target, .keys { font-size: 14px; }
+  .stage { padding: 4px 8px; }
+}

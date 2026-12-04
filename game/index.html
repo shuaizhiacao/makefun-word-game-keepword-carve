@@ -3,17 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Block Dodger</title>
-<style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-  /* Read aloud, never shown: the status line screen readers announce. */
-  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-</style>
+<title>Keepword Carve</title>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<canvas id="game" aria-label="Block Dodger: move the paddle left and right to dodge falling blocks and catch coins"></canvas>
-<p id="status" role="status" aria-live="polite"></p>
-<script type="module" src="./src/main.js"></script>
+<div id="board" class="board" aria-label="Keepword Carve: strike one letter, keep a real word, spell the target in strike order">
+  <header class="topbar">
+    <div class="brand">
+      <p class="mark">KEEPWORD CARVE</p>
+      <p class="puzzle-line" id="puzzle-line">PUZZLE 1 / 20</p>
+    </div>
+    <section class="howto" aria-labelledby="howto-title">
+      <h1 id="howto-title">HOW TO PLAY</h1>
+      <ol>
+        <li>Strike one letter. The letters left, in order, must stay a real word.</li>
+        <li>Struck letters, in the order you strike them, spell the target.</li>
+        <li>Green ✓ is a legal strike. Red ✗ is refused and the word does not change.</li>
+      </ol>
+    </section>
+  </header>
+
+  <section class="stage" aria-label="Current word">
+    <p class="stage-label" id="stage-label">NOW</p>
+    <div id="letters" class="letters" role="group" aria-label="Current word letters"></div>
+    <p id="verdict" class="verdict" role="status" aria-live="polite">Pick a marked letter. ✓ keeps a word. ✗ does not.</p>
+  </section>
+
+  <section class="chain-row" aria-label="Word chain">
+    <p class="row-label">CHAIN</p>
+    <p id="chain" class="chain"></p>
+  </section>
+
+  <section class="tray-row" aria-label="Struck letters and target">
+    <div class="tray-block">
+      <p class="row-label">STRUCK TRAY</p>
+      <p id="tray" class="tray"></p>
+    </div>
+    <div class="target-block">
+      <p class="row-label">TARGET</p>
+      <p id="target" class="target"></p>
+    </div>
+  </section>
+
+  <footer class="controls" aria-label="Controls">
+    <p id="keys" class="keys">KEYS 1–4 strike a marked letter · ENTER confirms a ✓ · U undoes · N next puzzle · R restart</p>
+    <div class="buttons">
+      <button type="button" id="btn-undo">UNDO</button>
+      <button type="button" id="btn-restart">RESTART</button>
+      <button type="button" id="btn-next">NEXT</button>
+    </div>
+  </footer>
+</div>
+<p id="status" class="sr" role="status" aria-live="polite"></p>
+<script type="module" src="./src/bootGame.js"></script>
 </body>
 </html>
